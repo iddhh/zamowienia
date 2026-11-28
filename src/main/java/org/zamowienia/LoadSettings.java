@@ -22,6 +22,7 @@ public class LoadSettings {
 
         String envDirectory = dotenv.get("FILE_DIRECTORY");
         if (envDirectory != null && !envDirectory.isBlank()) {
+            System.out.println("w .env jest: "+envDirectory);
             return envDirectory.trim();
         }
 

@@ -1,0 +1,58 @@
+{
+  "imie": "",
+  "nazwisko": "",
+  "email": "stanislawnowak899@gmail.com",
+  "numerTelefonu": "879967754",
+  "produkty" : [
+    {
+      "kodProduktu": 433,
+      "ilosc": 20,
+      "jednostkaMiary": "l"
+    },
+    {
+      "kodProduktu": 765,
+      "ilosc": 56,
+      "jednostkaMiary": "l"
+    },
+    {
+      "kodProduktu": 824,
+      "ilosc": 8,
+      "jednostkaMiary": "t"
+    },
+    {
+      "kodProduktu": 283,
+      "ilosc": 3,
+      "jednostkaMiary": "t"
+    },
+    {
+      "kodProduktu": 423,
+      "ilosc": 9,
+      "jednostkaMiary": "kg"
+    },
+    {
+      "kodProduktu": 836,
+      "ilosc": 76,
+      "jednostkaMiary": "g"
+    },
+    {
+      "kodProduktu": 142,
+      "ilosc": 99,
+      "jednostkaMiary": "kg"
+    },
+    {
+      "kodProduktu": 532,
+      "ilosc": 0,
+      "jednostkaMiary": "kg"
+    },
+    {
+      "kodProduktu": 999,
+      "ilosc": 9,
+      "jednostkaMiary": "g"
+    },
+    {
+      "kodProduktu": 834,
+      "ilosc": 55,
+      "jednostkaMiary": "kg"
+    }
+  ]
+}

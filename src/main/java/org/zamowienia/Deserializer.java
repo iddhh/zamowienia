@@ -4,6 +4,7 @@ import tools.jackson.databind.ObjectMapper;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import static java.lang.Math.abs;
 
@@ -15,6 +16,7 @@ public class Deserializer {
             String json = jsonmap.getValue();
             try {
                 Dane dane = mapper.readValue(json, Dane.class);
+                dane.validate();
 
                 System.out.println("########################");
                 System.out.println("Zamowienie nr: "+dane.getId());
@@ -34,8 +36,10 @@ public class Deserializer {
                 System.out.println("########################");
                 System.out.println(" ");
 
+            } catch (IllegalArgumentException e) {
+                System.err.println("Blad w walidacji pliku " +filename+ ": "+e.getMessage());
             } catch (Exception e) {
-                System.err.println("Bład w deserializacji");
+                System.err.println("Blad w deserializacji pliku " +filename+ ": "+e.getMessage());
             }
         }
     }
@@ -48,6 +52,35 @@ public class Deserializer {
         private List<Produkt> produkty;
 
         public Dane() {
+        }
+        public void validate(){
+            if (imie==null || imie.isBlank()){
+                throw new IllegalArgumentException("Imie nie powinno byc puste");
+            }
+            if (nazwisko==null || nazwisko.isBlank()){
+                throw new IllegalArgumentException("Nazwisko nie powinno byc puste");
+            }
+            if (produkty==null || produkty.isEmpty() || produkty.size()>9) {
+                throw new IllegalArgumentException("Zadanie zlozenia zamowienia powinnno posiadac od 1 do 9 produktów.");
+            }
+            long sumWeight=0;
+            Set<String> units = Set.of("g","kg","t");
+            for (Produkt p : produkty){
+                if(p.getJednostkaMiary()==null || !units.contains(p.getJednostkaMiary())){
+                    throw new IllegalArgumentException("Zla jednostka miary: "+p.getJednostkaMiary());
+                }
+                if (p.getIlosc() <= 0) {
+                    throw new IllegalArgumentException("Ilosc produktu musi byc dodatnia.");
+                }
+                switch (p.getJednostkaMiary()) {
+                    case "g" -> sumWeight += p.getIlosc();
+                    case "kg" -> sumWeight += p.getIlosc() * 1000L;
+                    case "t" -> sumWeight += p.getIlosc() * 1000000L;
+                }
+            }
+            if (sumWeight > 2000000L) {
+                throw new IllegalArgumentException("Calkowita waga wszystkich zamawianych produktow przekroczyla 2 tony.");
+            }
         }
         public Integer getId() {return abs(imie.chars().sum()*nazwisko.chars().sum()*email.chars().sum()*numerTelefonu.chars().sum());}
 
