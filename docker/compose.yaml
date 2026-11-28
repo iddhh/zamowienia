@@ -5,3 +5,4 @@ services:
     volumes:
       - ./zamowienia:/app/requests
     restart: always
+  
