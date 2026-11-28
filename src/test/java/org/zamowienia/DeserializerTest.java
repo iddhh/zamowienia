@@ -108,4 +108,28 @@ class DeserializerTest {
 
         assertThrows(IllegalArgumentException.class, order::validate, "Ilosc mniejsza od 1 powinna wyrzucac blad");
     }
+
+    @Test
+    @DisplayName("Test 8: Generowanie numeru zamowienia czy jest zgodne ze wzorem")
+    void getId_ifTheSame_shouldReturnExpectedId() {
+        Deserializer.Dane order1 = fixture.build(Deserializer.Dane.class)
+                .with("imie", "Jan")
+                .with("nazwisko", "Kowalski")
+                .with("email", "jankowalski@gmail.com")
+                .with("numerTelefonu", "123456789")
+                .create();
+        Deserializer.Dane order2 = fixture.build(Deserializer.Dane.class)
+                .with("imie", "Jan")
+                .with("nazwisko", "Kowalski")
+                .with("email", "jankowalski@gmail.com")
+                .with("numerTelefonu", "123456789")
+                .with("produkty", Collections.emptyList())
+                .create();
+        int ExpectedId = Math.abs("Jan".chars().sum()*"Kowalski".chars().sum()*"jankowalski@gmail.com".chars().sum()*
+                "123456789".chars().sum());
+
+        assertEquals(ExpectedId, order1.getId(), "Numer zamowienia powinien byc rowny ze wzorem");
+        assertEquals(order1.getId(), order2.getId(), "Numer zamowienia powinien byc ten sam dla tych samych danych zamawiajacego");
+    }
 }
+
