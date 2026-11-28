@@ -54,13 +54,13 @@ public class Deserializer {
         public Dane() {
         }
         public void validate(){
-            if (imie == null || imie.isBlank()){
+            if (imie==null || imie.isBlank()){
                 throw new IllegalArgumentException("Imie nie powinno byc puste");
             }
-            if (nazwisko == null || nazwisko.isBlank()){
+            if (nazwisko==null || nazwisko.isBlank()){
                 throw new IllegalArgumentException("Nazwisko nie powinno byc puste");
             }
-            if (produkty == null || produkty.isEmpty() || produkty.size() > 9) {
+            if (produkty==null || produkty.isEmpty() || produkty.size()>9) {
                 throw new IllegalArgumentException("Zadanie zlozenia zamowienia powinnno posiadac od 1 do 9 produktów.");
             }
             long sumWeight=0;
